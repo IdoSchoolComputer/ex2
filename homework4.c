@@ -1,0 +1,207 @@
+#include <stdio.h>
+
+/*
+ * Practice 4: Operators and Control Structures
+ * Student Name:
+ * Student I.D:
+ * Instructions: Complete the TODO sections in each exercise function.
+ */
+
+/* Menu options */
+#define MENU_CALCULATOR           1
+#define MENU_FIBONACCI            2
+#define MENU_MULTIPLICATION_TABLE 3
+#define MENU_ID_CHECK             4
+#define MENU_DIGITS_SUM           5
+#define MENU_NUMBERS_LIST         6
+#define MENU_SEVEN_BOOM           7
+#define MENU_EXIT                 8
+
+/* Exercise constants */
+#define INPUT_SIZE                256
+#define FIBONACCI_MAX_INDEX       93
+#define ID_DIGITS_COUNT           8
+#define MULTIPLICATION_TABLE_SIZE 10
+#define SEVEN_BOOM_LIMIT          100
+
+/* Function declarations */
+void printMenu(void);
+void runCalculator(void);
+void printFibonacci(void);
+void printMultiplicationTable(void);
+void checkIdDigit(void);
+void calculateDigitsSum(void);
+void processNumbersList(void);
+void playSevenBoom(void);
+
+/* Helper declarations */
+static void clearInputBuffer(void);
+// you may add more helpers...
+
+int main(void)
+{
+    int choice = 0;
+    do
+    {
+        printMenu();
+        printf("Enter your choice: ");
+        if (scanf("%d", &choice) != 1)
+        {
+            printf("Invalid input. Please enter a number.\n");
+
+            /* Clear the invalid input so the next scanf can read. */
+            int character;
+            while ((character = getchar()) != '\n' && character != EOF)
+            {
+                /* Discard remaining characters on this line. */
+            }
+
+            choice = 0;
+            continue;
+        }
+
+        switch (choice)
+        {
+            case MENU_CALCULATOR:
+                runCalculator();
+                break;
+
+            case MENU_FIBONACCI:
+                printFibonacci();
+                break;
+
+            case MENU_MULTIPLICATION_TABLE:
+                printMultiplicationTable();
+                break;
+
+            case MENU_ID_CHECK:
+                checkIdDigit();
+                break;
+
+            case MENU_DIGITS_SUM:
+                calculateDigitsSum();
+                break;
+
+            case MENU_NUMBERS_LIST:
+                processNumbersList();
+                break;
+
+            case MENU_SEVEN_BOOM:
+                playSevenBoom();
+                break;
+
+            case MENU_EXIT:
+                printf("Exiting the program\n");
+                break;
+
+            default:
+                printf("Invalid choice. Please select an option from the menu.\n");
+                break;
+        }
+
+        printf("\n");
+
+    } while (choice != MENU_EXIT);
+
+    return 0;
+}
+
+/*
+ * Prints the available menu options.
+ */
+void printMenu(void)
+{
+    printf("========== MENU ==========\n");
+    printf("%d. Calculator\n", MENU_CALCULATOR);
+    printf("%d. Fibonacci\n", MENU_FIBONACCI);
+    printf("%d. Multiplication table\n", MENU_MULTIPLICATION_TABLE);
+    printf("%d. ID check\n", MENU_ID_CHECK);
+    printf("%d. Digits sum\n", MENU_DIGITS_SUM);
+    printf("%d. Numbers list\n", MENU_NUMBERS_LIST);
+    printf("%d. Seven Boom\n", MENU_SEVEN_BOOM);
+    printf("%d. Exit\n", MENU_EXIT);
+    printf("==========================\n");
+}
+
+/*
+ * Clears remaining characters from stdin up to the next newline or EOF.
+ */
+static void clearInputBuffer(void)
+{
+    int character;
+    while ((character = getchar()) != '\n' && character != EOF)
+    {
+        /* Discard remaining characters on this line. */
+    }
+}
+
+/*
+ * Exercise 1: Calculator
+ * Ask for two numbers and an operator (+, -, *, /), then print the result.
+ */
+void runCalculator(void)
+{
+    /* TODO: Implement the calculator. */
+}
+
+/*
+ * Exercise 2: Fibonacci
+ * Ask for a non-negative index and print the Fibonacci number at that index.
+ * The sequence starts with F(0) = 0 and F(1) = 1.
+ */
+void printFibonacci(void)
+{
+    /* TODO: Implement Fibonacci. */
+}
+
+/*
+ * Exercise 3: Multiplication table
+ * Print the multiplication table.
+ */
+void printMultiplicationTable(void)
+{
+    /* TODO: Implement the multiplication table. */
+}
+
+/*
+ * Exercise 4: ID check digit
+ * Read the first ID_DIGITS_COUNT digits and calculate the check digit.
+ * Every second digit is multiplied by 2; if the result has two digits,
+ * add those digits together. Add the resulting digits and calculate
+ * the difference to the next multiple of 10.
+ */
+void checkIdDigit(void)
+{
+    /* TODO: Implement the ID check digit calculation. */
+}
+
+/*
+ * Exercise 5: Final digit sum
+ * Repeatedly sum the digits until only one digit remains.
+ */
+void calculateDigitsSum(void)
+{
+    /* TODO: Implement the final digit sum. */
+}
+
+/*
+ * Exercise 6: Numbers list
+ * Read positive integers until a non-positive number is entered.
+ * Skip multiples of 5. Then print the sum, average, and largest accepted
+ * number, as requested in the exercise sheet.
+ */
+void processNumbersList(void)
+{
+    /* TODO: Implement the numbers list. */
+}
+
+/*
+ * Exercise 7: Seven Boom
+ * Play from 1 through SEVEN_BOOM_LIMIT.
+ * Replace numbers that are multiples of 7 or contain the digit 7 with "b".
+ * The player loses after an invalid answer and wins by reaching the limit.
+ */
+void playSevenBoom(void)
+{
+    /* TODO: Implement Seven Boom. */
+}
