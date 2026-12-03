@@ -171,7 +171,7 @@ void runCalculator(void)
     }else
         printf("Invalid operator '%c'. Supported operators are +, -, *, /.",operator_calc);
 
-    printf("Result: %f",result);
+    printf("Result: %.2f",result);
 
 
 
