@@ -141,19 +141,21 @@ static void clearInputBuffer(void)
  */
 void runCalculator(void)
 {
-    printf("First");
 
     float n1_calc;
     printf("Enter first number: ");
     scanf("%f",&n1_calc);
+    clearInputBuffer();
 
     char operator_calc;
     printf("Enter an operator (+,-,*,/): ");
     scanf("%c",&operator_calc);
+    clearInputBuffer();
 
     float n2_calc;
     printf("Enter second number: ");
     scanf("%f",&n2_calc);
+    clearInputBuffer();
 
     float result;
 
@@ -165,13 +167,16 @@ void runCalculator(void)
         result=n1_calc*n2_calc;
     }else if (operator_calc == '/') {
         if (n2_calc==0) {
-            printf("Error: Division by zero is not allowed.");
+            printf("Error: Division by zero is not allowed.\n");
+            return;
         }else
             result = n1_calc/n2_calc;
-    }else
-        printf("Invalid operator '%c'. Supported operators are +, -, *, /.",operator_calc);
+    }else {
+        printf("Error: Invalid operator '%c'. Supported operators are +, -, *, /.\n",operator_calc);
+        return;
+    }
 
-    printf("Result: %.2f",result);
+    printf("Result: %.2f\n",result);
 
 
 
