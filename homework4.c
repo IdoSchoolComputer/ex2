@@ -213,7 +213,20 @@ void printFibonacci(void)
  */
 void printMultiplicationTable(void)
 {
-    /* TODO: Implement the multiplication table. */
+    printf("\n    |");
+    for (int i=1; i<=10; i++) {
+        printf("%4d",i);
+    }
+    printf("\n----+----------------------------------------\n");
+
+
+    for (int h=1; h<=10;h++) {
+        printf("%3d |",h);
+        for (int w=1; w<=10; w++) {
+            printf("%4d",h*w);
+        }
+        printf("\n");
+    }
 }
 
 /*
