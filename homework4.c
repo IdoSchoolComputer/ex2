@@ -2,8 +2,8 @@
 
 /*
  * Practice 4: Operators and Control Structures
- * Student Name:
- * Student I.D:
+ * Student Name: Ido Fellner
+ * Student I.D: 220942775
  * Instructions: Complete the TODO sections in each exercise function.
  */
 
@@ -214,18 +214,19 @@ void printFibonacci(void)
 void printMultiplicationTable(void)
 {
     printf("\n    |");
-    for (int i=1; i<=10; i++) {
+    for (int i=1; i<=MULTIPLICATION_TABLE_SIZE; i++) {
         printf("%4d",i);
     }
     printf("\n----+----------------------------------------\n");
 
 
-    for (int h=1; h<=10;h++) {
+    for (int h=1; h<=MULTIPLICATION_TABLE_SIZE;h++) {
         printf("%3d |",h);
-        for (int w=1; w<=10; w++) {
+        for (int w=1; w<=MULTIPLICATION_TABLE_SIZE; w++) {
             printf("%4d",h*w);
         }
         printf("\n");
+
     }
 }
 
@@ -247,7 +248,26 @@ void checkIdDigit(void)
  */
 void calculateDigitsSum(void)
 {
-    /* TODO: Implement the final digit sum. */
+
+    char input_text[99999];
+    printf("Enter a non-negative integer: ");
+    scanf("%99998s",input_text);
+    clearInputBuffer();
+
+    int total=0;
+
+    if (((int)(input_text[0]-'0')) == -3) {
+        printf("Error: number must be non-negative.");
+        clearInputBuffer();
+        return;
+    }
+    for (int i = 0; input_text[i]!='\0'; i++) {
+        total+=((int)(input_text[i]-'0'));
+    }
+
+    printf("%d",total);
+
+
 }
 
 /*
