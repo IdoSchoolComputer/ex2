@@ -144,7 +144,13 @@ void runCalculator(void)
 
     float n1_calc;
     printf("Enter first number: ");
-    scanf("%f",&n1_calc);
+    if (scanf("%f",&n1_calc)==1) {
+
+    }else {
+        printf("Invalid input. Please enter a valid real number.\n");
+        clearInputBuffer();
+        return;
+    }
     clearInputBuffer();
 
     char operator_calc;
@@ -154,10 +160,17 @@ void runCalculator(void)
 
     float n2_calc;
     printf("Enter second number: ");
-    scanf("%f",&n2_calc);
+    if (scanf("%f",&n2_calc)==1) {
+
+    }else {
+        printf("Invalid input. Please enter a valid real number.\n");
+        clearInputBuffer();
+        return;
+    }
     clearInputBuffer();
 
     float result;
+    /*TODO:make this into switch loop*/
 
     if (operator_calc == '+') {
         result=n1_calc+n2_calc;
@@ -168,11 +181,13 @@ void runCalculator(void)
     }else if (operator_calc == '/') {
         if (n2_calc==0) {
             printf("Error: Division by zero is not allowed.\n");
+            clearInputBuffer();
             return;
         }else
             result = n1_calc/n2_calc;
     }else {
         printf("Error: Invalid operator '%c'. Supported operators are +, -, *, /.\n",operator_calc);
+        clearInputBuffer();
         return;
     }
 
