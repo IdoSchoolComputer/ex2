@@ -142,9 +142,9 @@ static void clearInputBuffer(void)
 void runCalculator(void)
 {
 
-    float n1_calc;
+    double n1_calc;
     printf("Enter first number: ");
-    if (scanf("%f",&n1_calc)==1) {
+    if (scanf("%lf",&n1_calc)==1) {
 
     }else {
         printf("Invalid input. Please enter a valid real number.\n");
@@ -154,22 +154,20 @@ void runCalculator(void)
     clearInputBuffer();
 
     char operator_calc;
-    printf("Enter an operator (+,-,*,/): ");
+    printf("Enter an operator (+, -, *, /): ");
     scanf("%c",&operator_calc);
     clearInputBuffer();
 
-    float n2_calc;
+    double n2_calc;
     printf("Enter second number: ");
-    if (scanf("%f",&n2_calc)==1) {
-
-    }else {
+    if (scanf("%lf",&n2_calc)==1) {}else {
         printf("Invalid input. Please enter a valid real number.\n");
         clearInputBuffer();
         return;
     }
     clearInputBuffer();
 
-    float result;
+    double result;
     /*TODO:make this into switch loop*/
 
     if (operator_calc == '+') {
@@ -181,13 +179,11 @@ void runCalculator(void)
     }else if (operator_calc == '/') {
         if (n2_calc==0) {
             printf("Error: Division by zero is not allowed.\n");
-            clearInputBuffer();
             return;
         }else
             result = n1_calc/n2_calc;
     }else {
         printf("Error: Invalid operator '%c'. Supported operators are +, -, *, /.\n",operator_calc);
-        clearInputBuffer();
         return;
     }
 
@@ -237,9 +233,81 @@ void printMultiplicationTable(void)
  * add those digits together. Add the resulting digits and calculate
  * the difference to the next multiple of 10.
  */
-void checkIdDigit(void)
-{
-    /* TODO: Implement the ID check digit calculation. */
+void checkIdDigit(void) {
+    int input_length = ID_DIGITS_COUNT+1;
+
+    int input_digits[input_length];
+    char temp_char[99999];
+
+    printf("Enter the first %d digits of the ID: ",ID_DIGITS_COUNT);
+
+    /* HINT: "%s" has no width limit - what if the input is longer than the array? */
+    if (scanf("%s",temp_char)==1){}else {
+        /* HINT: compare this message to example-outputs.pdf character by character (end of the line).
+         * Also: scanf("%s") succeeds for "1234abcd" - so where do you actually reject letters? */
+        printf("Error: Input must contain only decimal digits (0-9)\n");
+        clearInputBuffer();
+        return;
+    }
+    clearInputBuffer();
+
+    for (int i = 0; i<=(ID_DIGITS_COUNT); i++) {
+        if (i<(ID_DIGITS_COUNT)) {
+            if (temp_char[i]=='\0') {
+                /* HINT: the "8" here is a magic number - which #define should it be? (%d) */
+                printf("Error: Input must consist of exactly 8 digits.\n");
+                return;
+            }
+            /* HINT: this converts the character to its number - but what if it's 'a'?
+             * Is there a check that temp_char[i] is between '0' and '9'? */
+            input_digits[i] = (((int) temp_char[i])-'0');
+        }else {
+            if (temp_char[i]!='\0') {
+                printf("Error: Input must consist of exactly 8 digits.\n");
+                return;
+            }
+        }
+    }
+
+    /* HINT: what does this loop do to the values you just converted above?
+     * Print input_digits[0] after it - is it 1 or 49? Do you need this loop at all? */
+    for (int i = 0; temp_char[i]!='\0'; i++) {
+        input_digits[i]=temp_char[i];
+    }
+
+    int sum = 0;
+    for (int i = 0; temp_char[i]!='\0'; i++) {
+        int digit = input_digits[i];
+
+        /* HINT: the PDF says positions 2, 4, 6, 8 counting from 1.
+         * Which array indexes are those? Does i%2==0 pick them? */
+        if ((i%2)==0) {
+            /* HINT: 0 * anything = ? And the PDF says multiply by 2 - not by the earlier digits.
+             * Do you need the inner j loop? */
+            int even_sum = 0;
+            for (int j = 0; j<=i;j++) {
+                even_sum*=input_digits[j];
+            }
+            /* HINT: debug print - any extra output breaks the exact-match requirement. */
+            printf("even_sum_%d (value: %d): %d\n",i,digit,even_sum);
+            /* HINT: what is added to sum when the doubled value is less than 10? */
+            if (even_sum>=10) {
+                while (even_sum>0) {
+                    /* HINT: & is bitwise AND. Which operator gives the last digit? */
+                    sum+= even_sum&10;
+                    even_sum/=10;
+                }
+            }
+        }else
+            sum+=digit;
+    }
+    /* HINT: debug print - remove before submitting. For 12345678 this should be 38. */
+    printf("Sum: %d\n",sum);
+    int check_digit = (10 - (sum % 10)) % 10;
+
+    printf("Check digit: %d\n",check_digit);
+
+
 }
 
 /*
@@ -248,7 +316,6 @@ void checkIdDigit(void)
  */
 void calculateDigitsSum(void)
 {
-
     char input_text[99999];
     printf("Enter a non-negative integer: ");
     scanf("%99998s",input_text);
@@ -257,15 +324,16 @@ void calculateDigitsSum(void)
     int total=0;
 
     if (((int)(input_text[0]-'0')) == -3) {
-        printf("Error: number must be non-negative.");
-        clearInputBuffer();
+        printf("Error: Number must be non-negative.\n");
         return;
     }
     for (int i = 0; input_text[i]!='\0'; i++) {
         total+=((int)(input_text[i]-'0'));
     }
 
-    printf("%d",total);
+    /*need to add helper function to make it go down to a 1 digit result*/
+
+    printf("Final digit sum: %d\n",total);
 
 
 }
