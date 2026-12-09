@@ -36,6 +36,29 @@ void playSevenBoom(void);
 
 /* Helper declarations */
 static void clearInputBuffer(void);
+int digitsSum(char input_text[]) {
+    int total=0;
+    for (int i = 0; input_text[i]!='\0'; i++) {
+        if (input_text[i] >= '0' && input_text[i] <= '9') {
+            total+=((int)(input_text[i]-'0'));
+        }else
+            return -1;
+    }
+    if (total>=10) {
+        int digitCountTotal = total;
+        char digitCountArray[9999];
+        int countArrayIndex=0;
+        while (digitCountTotal>0) {
+            digitCountArray[countArrayIndex]=(char)('0'+(digitCountTotal%10));
+            digitCountTotal/=10;
+            countArrayIndex++;
+
+        }
+
+        return digitsSum(digitCountArray);
+    }else
+        return total;
+}
 // you may add more helpers...
 
 int main(void)
@@ -200,7 +223,37 @@ void runCalculator(void)
  */
 void printFibonacci(void)
 {
-    /* TODO: Implement Fibonacci. */
+    int input=0;
+    printf("Enter a non-negative index (0-93): ");
+    scanf("%d",input);
+    clearInputBuffer();
+    if (!(0<=input&&input<=93)) {
+        printf("Error: Index must be between 0 and 93 inclusive.\n");
+        return;
+    }
+
+    int count=0;
+    int posZero = 0;
+    int posOne = 1;
+    int lastNum;
+    int recentNum;
+    int fibSum;
+
+    while (count<=input) {
+        if (input==0) {
+            fibSum = 0;
+        }
+        if (input==1) {
+            fibSum = 1;
+        }
+
+        int temp = recentNum;
+        recentNum = recentNum+lastNum;
+        lastNum = temp;
+        if (count==input) {
+            recentNum = fibSum;
+        }
+    }
 }
 
 /*
@@ -294,7 +347,7 @@ void checkIdDigit(void) {
             if (even_sum>=10) {
                 while (even_sum>0) {
                     /* HINT: & is bitwise AND. Which operator gives the last digit? */
-                    sum+= even_sum&10;
+                    sum+= even_sum%10;
                     even_sum/=10;
                 }
             }
@@ -327,12 +380,12 @@ void calculateDigitsSum(void)
         printf("Error: Number must be non-negative.\n");
         return;
     }
-    for (int i = 0; input_text[i]!='\0'; i++) {
-        total+=((int)(input_text[i]-'0'));
+    total= digitsSum(input_text);
+
+    if (total=-1) {
+        printf("Input must contain only decimal digits (0-9).");
+        return;
     }
-
-    /*need to add helper function to make it go down to a 1 digit result*/
-
     printf("Final digit sum: %d\n",total);
 
 
