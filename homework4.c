@@ -453,28 +453,51 @@ void processNumbersList(void)
  */
 void playSevenBoom(void)
 {
-    int count = 0;
+    int count = 1;
     int input;
     int isUserTurn = 1;
-    printf("Starting Seven Boom from 1 to 100!\n");
+    printf("Starting Seven Boom from 1 to %d!\n", SEVEN_BOOM_LIMIT);
     while (count<=SEVEN_BOOM_LIMIT) {
+        int input;
         if (isUserTurn) {
             printf("Your turn: ");
-            if (scanf("%d",input)!=0) {
-                input = 101;
-            }
-            int expectedNum;
-            if (sevenBoomChecker(input)==101) {
+            scanf("%d",&input);
+            clearInputBuffer();
+
+            int expectedNum=sevenBoomChecker(input);
+            if (expectedNum==101) {
                 expectedNum = 'b';
             }
 
 
 
             if (input!=sevenBoomChecker(input)) {
-                printf("Wrong! Expected ''");
+                if (sevenBoomChecker(input)==101) {
+                    printf("Wrong! Expected 'b'\n");
+                    return;
+                }
+
+                printf("Wrong! Expected '%d'\n",expectedNum);
+                return;
             }
 
+            if (input!=count) {
+                printf("Wrong! Expected '%d'\n",count+1);
+                return;
+            }
 
+            count++;
         }
+        int expectedNum = sevenBoomChecker(count);
+        if (expectedNum ==101) {
+            printf("Computer: b\n");
+        }
+        printf("Computer: %d\n",expectedNum);
+
+        isUserTurn=1;
+        count++;
+
     }
+
+    printf("Congratulations! You reached %d and won Seven Boom! You are worthy of my special method!\n", SEVEN_BOOM_LIMIT);
 }
