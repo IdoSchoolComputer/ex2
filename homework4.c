@@ -67,6 +67,20 @@ int isAllDigits(char temp_char[]) {
     }
     return 0;
 }
+int sevenBoomChecker(int num) {
+    if (num%7==0) {
+        return 101;
+    }
+
+    while (num>=10) {
+        if (num%10==7) {
+            return 101;
+        }
+        num/=10;
+    }
+
+        return num;
+}
 // you may add more helpers...
 
 int main(void)
@@ -439,5 +453,28 @@ void processNumbersList(void)
  */
 void playSevenBoom(void)
 {
-    /* TODO: Implement Seven Boom. */
+    int count = 0;
+    int input;
+    int isUserTurn = 1;
+    printf("Starting Seven Boom from 1 to 100!\n");
+    while (count<=SEVEN_BOOM_LIMIT) {
+        if (isUserTurn) {
+            printf("Your turn: ");
+            if (scanf("%d",input)!=0) {
+                input = 101;
+            }
+            int expectedNum;
+            if (sevenBoomChecker(input)==101) {
+                expectedNum = 'b';
+            }
+
+
+
+            if (input!=sevenBoomChecker(input)) {
+                printf("Wrong! Expected ''");
+            }
+
+
+        }
+    }
 }
