@@ -39,7 +39,7 @@ static void clearInputBuffer(void);
 int digitsSum(char input_text[]) {
     int total=0;
     for (int i = 0; input_text[i]!='\0'; i++) {
-        if (input_text[i] >= '0' && input_text[i] <= '9') {
+        if ((input_text[i] >= '0') && (input_text[i] <= '9')) {
             total+=((int)(input_text[i]-'0'));
         }else
             return -1;
@@ -372,8 +372,8 @@ void calculateDigitsSum(void)
     }
     total= digitsSum(input_text);
 
-    if (total=-1) {
-        printf("Input must contain only decimal digits (0-9).");
+    if (total==(-1)) {
+        printf("Input must contain only decimal digits (0-9).\n");
         return;
     }
     printf("Final digit sum: %d\n",total);
@@ -389,7 +389,46 @@ void calculateDigitsSum(void)
  */
 void processNumbersList(void)
 {
-    /* TODO: Implement the numbers list. */
+    long long sum=0;
+    double avgCount=0;
+    long long largestNum=0;
+    long long input;
+    int areValidNums = 0;
+
+    printf("Enter positive integers (enter 0 or a negative number to stop): \n");
+
+    do {
+        scanf("%lld",&input);
+        clearInputBuffer();
+
+        if (input%5==0) {
+            continue;
+        }
+        if (input<=0) {
+            continue;
+        }
+
+        if (areValidNums==0) {
+            areValidNums = 1;
+        }
+
+        if (input>largestNum) {
+            largestNum=input;
+        }
+
+        sum+=input;
+
+        avgCount++;
+
+    } while (input>0);
+
+    if (areValidNums==0) {
+        printf("No valid numbers were accepted. Sum, average, and maximum are unavailable.\n");
+        return;
+    }
+
+    double avgValue=(double) sum/ avgCount;
+    printf("Sum: %d\nAverage: %.2f\nLargest: %d\n",sum,avgValue,largestNum);
 }
 
 /*
