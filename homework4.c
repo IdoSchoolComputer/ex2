@@ -199,7 +199,6 @@ void runCalculator(void)
     clearInputBuffer();
 
     double result;
-    /*TODO:make this into switch loop*/
 
     if (operator_calc == '+') {
         result=n1_calc+n2_calc;
