@@ -59,6 +59,14 @@ int digitsSum(char input_text[]) {
     }else
         return total;
 }
+int isAllDigits(char temp_char[]) {
+    for (int i = 0; temp_char[i] != '\0'; i++) {
+        if (!(temp_char[i] >= '0' && temp_char[i] <= '9')) {
+            return -1;
+        }
+    }
+    return 0;
+}
 // you may add more helpers...
 
 int main(void)
@@ -298,14 +306,11 @@ void checkIdDigit(void) {
     int input_length = ID_DIGITS_COUNT+1;
 
     int input_digits[input_length];
-    char temp_char[99999];
+    char temp_char[(INPUT_SIZE+1)];
 
     printf("Enter the first %d digits of the ID: ",ID_DIGITS_COUNT);
-
-    /* HINT: "%s" has no width limit - what if the input is longer than the array? */
-    if (scanf("%s",temp_char)==1){}else {
-        /* HINT: compare this message to example-outputs.pdf character by character (end of the line).
-         * Also: scanf("%s") succeeds for "1234abcd" - so where do you actually reject letters? */
+    scanf("%s",temp_char);
+    if (isAllDigits(temp_char)==0){}else {
         printf("Error: Input must contain only decimal digits (0-9)\n");
         clearInputBuffer();
         return;
@@ -315,12 +320,9 @@ void checkIdDigit(void) {
     for (int i = 0; i<=(ID_DIGITS_COUNT); i++) {
         if (i<(ID_DIGITS_COUNT)) {
             if (temp_char[i]=='\0') {
-                /* HINT: the "8" here is a magic number - which #define should it be? (%d) */
-                printf("Error: Input must consist of exactly 8 digits.\n");
+                printf("Error: Input must consist of exactly %d digits.\n",ID_DIGITS_COUNT);
                 return;
             }
-            /* HINT: this converts the character to its number - but what if it's 'a'?
-             * Is there a check that temp_char[i] is between '0' and '9'? */
             input_digits[i] = (((int) temp_char[i])-'0');
         }else {
             if (temp_char[i]!='\0') {
@@ -330,40 +332,21 @@ void checkIdDigit(void) {
         }
     }
 
-    /* HINT: what does this loop do to the values you just converted above?
-     * Print input_digits[0] after it - is it 1 or 49? Do you need this loop at all? */
-    for (int i = 0; temp_char[i]!='\0'; i++) {
-        input_digits[i]=temp_char[i];
-    }
-
     int sum = 0;
     for (int i = 0; temp_char[i]!='\0'; i++) {
         int digit = input_digits[i];
 
-        /* HINT: the PDF says positions 2, 4, 6, 8 counting from 1.
-         * Which array indexes are those? Does i%2==0 pick them? */
-        if ((i%2)==0) {
-            /* HINT: 0 * anything = ? And the PDF says multiply by 2 - not by the earlier digits.
-             * Do you need the inner j loop? */
-            int even_sum = 0;
-            for (int j = 0; j<=i;j++) {
-                even_sum*=input_digits[j];
-            }
-            /* HINT: debug print - any extra output breaks the exact-match requirement. */
-            printf("even_sum_%d (value: %d): %d\n",i,digit,even_sum);
-            /* HINT: what is added to sum when the doubled value is less than 10? */
+        if ((i%2)!=0) {
+            int even_sum = digit*2;
             if (even_sum>=10) {
                 while (even_sum>0) {
-                    /* HINT: & is bitwise AND. Which operator gives the last digit? */
                     sum+= even_sum%10;
                     even_sum/=10;
                 }
-            }
+            }else sum+=even_sum;
         }else
             sum+=digit;
     }
-    /* HINT: debug print - remove before submitting. For 12345678 this should be 38. */
-    printf("Sum: %d\n",sum);
     int check_digit = (10 - (sum % 10)) % 10;
 
     printf("Check digit: %d\n",check_digit);
