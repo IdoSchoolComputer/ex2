@@ -225,35 +225,43 @@ void printFibonacci(void)
 {
     int input=0;
     printf("Enter a non-negative index (0-93): ");
-    scanf("%d",input);
+    scanf("%d",&input);
     clearInputBuffer();
     if (!(0<=input&&input<=93)) {
         printf("Error: Index must be between 0 and 93 inclusive.\n");
         return;
     }
 
-    int count=0;
+    int count=2;
     int posZero = 0;
     int posOne = 1;
-    int lastNum;
-    int recentNum;
-    int fibSum;
+    unsigned long long lastNum=0;
+    unsigned long long recentNum=1;
+    unsigned long long fibSum;
 
     while (count<=input) {
         if (input==0) {
             fibSum = 0;
+            count=input;
+            break;
         }
         if (input==1) {
             fibSum = 1;
+            count=input;
+            break;
         }
 
-        int temp = recentNum;
-        recentNum = recentNum+lastNum;
+        unsigned long long temp = recentNum;
+        recentNum = temp+lastNum;
         lastNum = temp;
+        printf("total on step %d is: %d\n",count,recentNum);
         if (count==input) {
-            recentNum = fibSum;
+            fibSum=recentNum;
+            break;
         }
+        count++;
     }
+    printf("F(%d) = %llu\n",input,fibSum);
 }
 
 /*
