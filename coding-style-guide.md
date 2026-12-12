@@ -301,6 +301,8 @@ printf("%d %s\n",
 |---|---|
 | <pre>int max(int arg1, int arg2)<br>{<br>    // code...<br>}<br><br>if (condition)<br>{<br>    // code...<br>}</pre> | <pre>int max(int arg1, int arg2) {<br>    // code...<br>}<br><br>if (condition) {<br>    // code...<br>}</pre> |
 
+**Style chosen: K&R** (brace on the same line). Always use K&R, in every file.
+
 ---
 
 ## Appendix: AI Review Checklist
